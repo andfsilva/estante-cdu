@@ -11,20 +11,55 @@ Ferramenta local (web + biblioteca Python pura) para **ordenar livros na estante
 ---
 
 ## Sumário
-1. [Requisitos e versões de Python](#requisitos-e-versões-de-python)
-2. [Como instalar o Python 3](#como-instalar-o-python-3)
-3. [Como baixar o projeto](#como-baixar-o-projeto)
-4. [Como rodar (Windows, Linux e macOS)](#como-rodar-windows-linux-e-macos)
-5. [Opcional: gerar o índice offline dos ~208 mil livros da BU/UFSC](#opcional-gerar-o-índice-offline-dos-208-mil-livros-da-buufsc)
-6. [Opcional: instalar o Flask](#opcional-instalar-o-flask)
-7. [O que funciona com e sem o índice offline](#o-que-funciona-com-e-sem-o-índice-offline)
-8. [Compartilhar na rede local da biblioteca](#compartilhar-na-rede-local-da-biblioteca)
-9. [Userscript para uso direto no Pergamum](#userscript-para-uso-direto-no-pergamum)
-10. [Funcionalidades e regras aplicadas](#funcionalidades-e-regras-aplicadas)
-11. [Estrutura do projeto](#estrutura-do-projeto)
-12. [Testes automatizados](#testes-automatizados)
-13. [Solução de problemas comuns](#solução-de-problemas-comuns)
-14. [Desenvolvimento, créditos e direitos autorais](#desenvolvimento-créditos-e-direitos-autorais)
+1. [Telas do sistema](#telas-do-sistema)
+2. [Requisitos e versões de Python](#requisitos-e-versões-de-python)
+3. [Como instalar o Python 3](#como-instalar-o-python-3)
+4. [Como baixar o projeto](#como-baixar-o-projeto)
+5. [Como rodar (Windows, Linux e macOS)](#como-rodar-windows-linux-e-macos)
+6. [Opcional: gerar o índice offline dos ~208 mil livros da BU/UFSC](#opcional-gerar-o-índice-offline-dos-208-mil-livros-da-buufsc)
+7. [Opcional: instalar o Flask](#opcional-instalar-o-flask)
+8. [O que funciona com e sem o índice offline](#o-que-funciona-com-e-sem-o-índice-offline)
+9. [Compartilhar na rede local da biblioteca](#compartilhar-na-rede-local-da-biblioteca)
+10. [Userscript para uso direto no Pergamum](#userscript-para-uso-direto-no-pergamum)
+11. [Funcionalidades e regras aplicadas](#funcionalidades-e-regras-aplicadas)
+12. [Estrutura do projeto](#estrutura-do-projeto)
+13. [Testes automatizados](#testes-automatizados)
+14. [Solução de problemas comuns](#solução-de-problemas-comuns)
+15. [Desenvolvimento, créditos e direitos autorais](#desenvolvimento-créditos-e-direitos-autorais)
+
+---
+
+## Telas do sistema
+
+### 1. Modo Só Classificação + "Onde este livro entra?"
+Ordena qualquer lista de números de chamada por regras puras e localiza qualquer etiqueta (mesmo inédita, como *Vidas secas 95.ed.*) entre os 208.325 livros reais da BU/UFSC, explicando a posição frente aos dois vizinhos.
+
+![Modo Só Classificação e painel Onde este livro entra?](docs/screenshots/01-so-classificacao-onde-entra.png)
+
+### 2. Estante visual com lombadas coloridas por faceta CDU
+Legenda de cores por faceta (número principal, lugar, forma, tempo, hífen, ponto-zero, autor, edição, coleção), guias divisórias com o nome da classe e conectores interativos entre vizinhos.
+
+![Estante visual ordenada com lombadas coloridas por faceta CDU](docs/screenshots/02-estante-facetas-cdu.png)
+
+### 3. Modo Número de Acervo — Guardar o carrinho
+Agrupa os livros por seção/coleção (*Acervo Geral*, *Coleção Especial CE*, *Referência /R*), ordena cada seção com motivo entre vizinhos e permite marcar cada volume guardado com barra de progresso.
+
+![Modo Guardar o carrinho agrupado por seções com marcação de guardado](docs/screenshots/03-guardar-carrinho.png)
+
+### 4. Modo Número de Acervo — Conferir a estante (LNDS)
+Lê a prateleira da esquerda para a direita e aponta o **menor conjunto possível de livros a mover** (complemento da maior subsequência não decrescente), destacando entre quais vizinhos cada livro entra e o ponto exato de desempate.
+
+![Conferência de estante apontando o menor conjunto de livros fora do lugar](docs/screenshots/04-conferir-estante-lnds.png)
+
+### 5. Comparador de etiquetas e Escada de arquivamento da CDU
+Mostra o veredicto, o trecho decisivo destacado em amarelo nas duas etiquetas e ilumina os degraus envolvidos na escada de sinais da CDU.
+
+![Comparador de etiquetas com destaque do ponto de separação e escada de sinais](docs/screenshots/05-comparador-escada.png)
+
+### 6. Aprender & Praticar (lições, exercícios e desempenho por regra)
+Sete módulos curtos com exemplos reais da BU/UFSC (como *Vidas secas*, Machado de Assis e a classe `37`), exercícios em 3 níveis e painel de estatísticas de acertos por tipo de regra.
+
+![Módulo Aprender e Praticar dissecando a etiqueta real de Vidas secas](docs/screenshots/06-aprender-licao-vidas-secas.png)
 
 ---
 
