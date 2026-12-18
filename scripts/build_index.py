@@ -10,6 +10,7 @@ import argparse
 import os
 import sys
 import time
+import urllib.request
 
 # Permite executar diretamente via `python scripts/build_index.py`
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -21,9 +22,13 @@ from estante_cdu.core.marc import iter_marc_books
 from estante_cdu.core.models import ParsedCallNumber
 
 
+UFSC_MARC_URL = (
+    "https://codigos.ufsc.br/bu/prepare-marc-for-publishing/-/raw/main/bib/tar/all-edited-records.mrc.tar.xz"
+)
+
 DEFAULT_MARC_CANDIDATES = [
-    os.path.join(os.path.expanduser("~"), "Downloads", "all-edited-records.mrc.tar.xz"),
     os.path.join(ROOT, "data", "all-edited-records.mrc.tar.xz"),
+    os.path.join(os.path.expanduser("~"), "Downloads", "all-edited-records.mrc.tar.xz"),
     os.path.join(ROOT, "data", "all-edited-records.mrc"),
 ]
 
@@ -35,6 +40,32 @@ def find_default_marc() -> str:
     return DEFAULT_MARC_CANDIDATES[0]
 
 
+def download_marc(dest_path: str, url: str = UFSC_MARC_URL) -> str:
+    """Baixa o arquivo oficial ISO 2709 de dados abertos da BU/UFSC usando apenas stdlib."""
+    os.makedirs(os.path.dirname(os.path.abspath(dest_path)), exist_ok=True)
+    print(f"Baixando dados abertos da BU/UFSC:\n  {url}")
+    req = urllib.request.Request(url, headers={"User-Agent": "EstanteCDU-BU-UFSC/1.0"})
+    downloaded = 0
+    t0 = time.perf_counter()
+    with urllib.request.urlopen(req, timeout=120) as resp, open(dest_path, "wb") as out:
+        total = int(resp.headers.get("Content-Length") or 0)
+        while True:
+            chunk = resp.read(256 * 1024)
+            if not chunk:
+                break
+            out.write(chunk)
+            downloaded += len(chunk)
+            if total > 0:
+                pct = downloaded * 100.0 / total
+                print(
+                    f"\r  Progresso: {downloaded / (1024 * 1024):.1f} / {total / (1024 * 1024):.1f} MB ({pct:.0f}%)",
+                    end="",
+                    flush=True,
+                )
+    print(f"\nDownload concluído em {time.perf_counter() - t0:.1f}s: {dest_path}")
+    return dest_path
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(
         description="Constrói e verifica o índice TSV offline da Estante CDU (BU/UFSC)."
@@ -43,6 +74,11 @@ def main() -> int:
         "--marc",
         default=find_default_marc(),
         help="Caminho para all-edited-records.mrc ou all-edited-records.mrc.tar.xz",
+    )
+    parser.add_argument(
+        "--download",
+        action="store_true",
+        help="Baixa automaticamente o arquivo oficial all-edited-records.mrc.tar.xz da BU/UFSC antes de indexar",
     )
     parser.add_argument(
         "--output",
@@ -57,8 +93,12 @@ def main() -> int:
     )
     args = parser.parse_args()
 
+    if args.download:
+        download_marc(args.marc)
+
     if not os.path.exists(args.marc):
         print(f"Erro: arquivo MARC não encontrado em: {args.marc}", file=sys.stderr)
+        print("Dica: rode com --download para baixar automaticamente dos dados abertos da BU/UFSC.", file=sys.stderr)
         return 1
 
     t0 = time.perf_counter()
