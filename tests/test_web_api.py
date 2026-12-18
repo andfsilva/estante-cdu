@@ -11,10 +11,17 @@ import urllib.request
 from unittest.mock import patch
 
 from estante_cdu.core.lookup import PergamumPublicClient
-from estante_cdu.web.app import create_app
 from estante_cdu.web.stdlib_server import create_stdlib_server
 
+try:
+    from estante_cdu.web.app import create_app
+    HAS_FLASK = True
+except ImportError:
+    create_app = None  # type: ignore[assignment]
+    HAS_FLASK = False
 
+
+@unittest.skipUnless(HAS_FLASK, "Flask é opcional e não está instalado neste ambiente")
 class TestWebAPI(unittest.TestCase):
     def setUp(self) -> None:
         self.tmp = tempfile.TemporaryDirectory()
