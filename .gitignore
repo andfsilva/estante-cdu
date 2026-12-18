@@ -1,0 +1,26 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.venv*/
+venv/
+
+# Builds e pacotes distribuíveis (anexados em GitHub Releases, fora do histórico Git)
+dist/
+build/
+build_pyinstaller/
+*.spec
+*.exe
+
+# Dados volumosos gerados localmente (anexados nos pacotes da Release ou gerados via scripts/build_index.py)
+data/*.tsv
+data/*.mrc
+data/*.mrc.*
+data/*.xz
+
+# Sistema / IDE
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

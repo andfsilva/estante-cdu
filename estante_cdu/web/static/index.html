@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Estante CDU · Biblioteca Universitária BU/UFSC</title>
+  <link rel="icon" type="image/svg+xml" href="/static/img/bu-ufsc-symbol.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cabin:ital,wght@0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/css/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Ir para o conteúdo principal</a>
+
+  <!-- Cabeçalho Institucional fiel ao Manual de Identidade Visual da BU/UFSC (jul. 2020) -->
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="bu-signature" aria-label="Biblioteca Universitária — BU/UFSC">
+        <img
+          src="/static/img/bu-ufsc-symbol.svg"
+          alt="Símbolo gráfico da Biblioteca Universitária da UFSC"
+          class="bu-symbol"
+          width="52"
+          height="52"
+        >
+        <div class="bu-logotype">
+          <span class="bu-name">Biblioteca<br>Universitária</span>
+          <span class="bu-acronym">BU / UFSC</span>
+        </div>
+      </div>
+
+      <div class="header-divider" aria-hidden="true"></div>
+
+      <div class="app-brand">
+        <h1 class="app-title">Estante CDU</h1>
+        <p class="app-subtitle">Ordenação por regras da Classificação Decimal Universal e formação prática · Pergamum</p>
+      </div>
+
+      <div class="header-status" id="catalog-status" aria-live="polite">
+        <span class="status-dot"></span>
+        <span class="status-text">Carregando catálogo…</span>
+      </div>
+    </div>
+
+    <!-- Navegação principal em barra institucional Azul BU (#007ac3) com destaque Amarelo BU (#ffd400) -->
+    <nav class="main-nav" aria-label="Modos da ferramenta">
+      <div class="nav-inner" role="tablist">
+        <button class="nav-tab active" role="tab" aria-selected="true" aria-controls="panel-classificacao" id="tab-classificacao" data-tab="classificacao">
+          Só Classificação
+        </button>
+        <button class="nav-tab" role="tab" aria-selected="false" aria-controls="panel-acervo" id="tab-acervo" data-tab="acervo">
+          Número de Acervo
+        </button>
+        <button class="nav-tab" role="tab" aria-selected="false" aria-controls="panel-comparador" id="tab-comparador" data-tab="comparador">
+          Comparador
+        </button>
+        <button class="nav-tab" role="tab" aria-selected="false" aria-controls="panel-ensino" id="tab-ensino" data-tab="ensino">
+          Aprender &amp; Praticar
+        </button>
+        <button class="nav-tab" role="tab" aria-selected="false" aria-controls="panel-referencias" id="tab-referencias" data-tab="referencias">
+          Referências (ABNT)
+        </button>
+      </div>
+    </nav>
+    <div class="bu-pattern-strip" aria-hidden="true"></div>
+  </header>
+
+  <main id="main-content" class="container">
+    <!-- ==================== ABA 1: SÓ CLASSIFICAÇÃO ==================== -->
+    <section id="panel-classificacao" class="tab-panel active" role="tabpanel" aria-labelledby="tab-classificacao">
+      <div class="grid-two-asymmetric">
+        <div class="card">
+          <div class="card-head">
+            <div>
+              <h2>Ordenar e explicar números de chamada</h2>
+              <p class="muted">Funciona puramente por regras — aceita qualquer notação CDU (mesmo inédita), etiqueta completa, MARC (<code>$b/$c</code>), <code>/R</code> ou formato da API.</p>
+            </div>
+          </div>
+
+          <label for="sort-input" class="field-label">Digite ou cole um número de chamada por linha:</label>
+          <textarea
+            id="sort-input"
+            class="code-textarea"
+            rows="8"
+            spellcheck="false"
+            placeholder="Exemplos:&#10;37-053.2&#10;37(81)&#10;37(816.4)&#10;37:321&#10;37&#10;37.015.3&#10;378&#10;869.0(81)-31 R175v 84.ed."
+          ></textarea>
+
+          <div class="preset-bar" aria-label="Exemplos prontos">
+            <span class="preset-label">Exemplos:</span>
+            <button type="button" class="chip-btn" data-preset="escada37">Escada do 37</button>
+            <button type="button" class="chip-btn" data-preset="lit869">Literatura 869.0</button>
+            <button type="button" class="chip-btn" data-preset="decimal">CDU decimal</button>
+            <button type="button" class="chip-btn" data-preset="autor">Autor decimal (Cutter)</button>
+            <button type="button" class="chip-btn" data-preset="vidas_secas">Edições Vidas secas</button>
+            <button type="button" class="chip-btn" data-preset="escada622">Escada completa 622</button>
+            <button type="button" class="chip-btn" data-preset="formatos">Formatos + /R + avisos</button>
+          </div>
+
+          <div class="action-row">
+            <button type="button" class="btn btn-primary" id="btn-sort-run">Ordenar e explicar</button>
+            <button type="button" class="btn btn-secondary" id="btn-sort-audit">Conferir nesta ordem (LNDS)</button>
+            <button type="button" class="btn btn-ghost" id="btn-sort-clear">Limpar</button>
+          </div>
+        </div>
+
+        <!-- Painel: Onde este livro entra? -->
+        <div class="card card-accent">
+          <div class="card-head">
+            <div>
+              <h2>Onde este livro entra?</h2>
+              <p class="muted">Digite qualquer número de chamada e veja o lugar exato dele entre os livros reais da BU/UFSC, com explicação frente aos dois vizinhos.</p>
+            </div>
+          </div>
+
+          <form id="where-form" class="inline-form">
+            <label for="where-input" class="sr-only">Número de chamada para localizar na estante real</label>
+            <input
+              id="where-input"
+              type="text"
+              class="text-input mono"
+              placeholder="Ex.: 869.0(81)-31 R175v 95.ed. ou 37(816.4) P234e"
+              autocomplete="off"
+            >
+            <button type="submit" class="btn btn-primary">Localizar</button>
+          </form>
+
+          <div class="preset-bar">
+            <span class="preset-label">Testar:</span>
+            <button type="button" class="chip-btn" data-where="869.0(81)-31 R175v 95.ed.">Vidas secas 95.ed. (inédita)</button>
+            <button type="button" class="chip-btn" data-where="869.0(81)-31 A848m">Machado A848m (empate real)</button>
+            <button type="button" class="chip-btn" data-where="37(816.4) M123e">37(816.4) M123e</button>
+            <button type="button" class="chip-btn" data-where="025.3 B582b /R">025.3 B582b /R</button>
+          </div>
+
+          <div id="where-result" class="where-result" aria-live="polite"></div>
+        </div>
+      </div>
+
+      <!-- Legenda de facetas CDU -->
+      <div class="facet-legend-bar" id="facet-legend" aria-label="Legenda de cores das facetas CDU"></div>
+
+      <!-- Resultado da ordenação (Estante visual + lista de explicações par a par) -->
+      <div id="sort-output" aria-live="polite"></div>
+    </section>
+
+    <!-- ==================== ABA 2: NÚMERO DE ACERVO ==================== -->
+    <section id="panel-acervo" class="tab-panel" role="tabpanel" aria-labelledby="tab-acervo" hidden>
+      <div class="card">
+        <div class="card-head">
+          <div>
+            <h2>Modo Número de Acervo (BU/UFSC · Pergamum)</h2>
+            <p class="muted">Digite ou bipe números de acervo (ex.: <code>325467</code>, <code>267587</code>, <code>181294</code>). Leitores USB/Bluetooth funcionam como teclado enviando <strong>Enter</strong> ao final.</p>
+          </div>
+          <div class="segmented" role="group" aria-label="Submodo de acervo">
+            <button type="button" class="seg-btn active" id="submode-cart" data-submode="cart">Guardar o carrinho</button>
+            <button type="button" class="seg-btn" id="submode-audit" data-submode="audit">Conferir a estante</button>
+          </div>
+        </div>
+
+        <!-- Barra rápida de bipagem (leitor USB/Bluetooth) -->
+        <div class="scanner-box">
+          <form id="acervo-scan-form" class="inline-form">
+            <label for="acervo-scan-input" class="sr-only">Bipar ou digitar número de acervo e pressionar Enter</label>
+            <input
+              id="acervo-scan-input"
+              type="text"
+              inputmode="numeric"
+              class="text-input mono"
+              placeholder="Bipe ou digite o nº de acervo + Enter (ex.: 325467)…"
+              autocomplete="off"
+            >
+            <button type="submit" class="btn btn-primary">Adicionar</button>
+          </form>
+
+          <div class="options-row">
+            <label class="inline-check">
+              <input type="checkbox" id="acervo-prefer-live">
+              <span>Consultar situação/exemplares ao vivo na API pública do Pergamum</span>
+            </label>
+            <label class="inline-select">
+              <span>Biblioteca:</span>
+              <select id="acervo-library">
+                <option value="1" selected>1 · Biblioteca Central (BC)</option>
+                <option value="2">2 · BSCCJ (Direito)</option>
+                <option value="3">3 · BSCCS (Saúde)</option>
+                <option value="4">4 · BSCCA (Agrárias)</option>
+                <option value="5">5 · BSCED (Educação)</option>
+                <option value="6">6 · BSCFM (Físicas e Mat.)</option>
+                <option value="7">7 · BSCA (Araranguá)</option>
+                <option value="8">8 · BSJOI (Joinville)</option>
+                <option value="9">9 · BSCUR (Curitibanos)</option>
+                <option value="10">10 · BSBLU (Blumenau)</option>
+              </select>
+            </label>
+          </div>
+        </div>
+
+        <label for="acervo-batch-input" class="field-label">
+          Fila atual de números de acervo (um por linha — para <strong>Conferir a estante</strong>, mantenha na ordem da esquerda para a direita):
+        </label>
+        <textarea
+          id="acervo-batch-input"
+          class="code-textarea"
+          rows="5"
+          spellcheck="false"
+          placeholder="325467&#10;267587&#10;181294&#10;81837"
+        ></textarea>
+
+        <div class="preset-bar">
+          <span class="preset-label">Testar com acervos reais BU/UFSC:</span>
+          <button type="button" class="chip-btn" data-acervo-preset="carrinho_misto">Carrinho misto (com /R e CE)</button>
+          <button type="button" class="chip-btn" data-acervo-preset="vidas_secas_real">Edições reais de Vidas secas</button>
+          <button type="button" class="chip-btn" data-acervo-preset="estante_baguncada">Prateleira com 2 fora do lugar</button>
+        </div>
+
+        <div class="action-row">
+          <button type="button" class="btn btn-primary" id="btn-acervo-run">Organizar carrinho</button>
+          <button type="button" class="btn btn-ghost" id="btn-acervo-clear">Limpar fila</button>
+        </div>
+
+        <div class="info-callout">
+          <strong>Nota sobre código de barras do exemplar:</strong> a leitura direta do código de barras do <em>exemplar</em> (<code>codExemplar</code>) está planejada na arquitetura (<code>PergamumAuthenticatedBarcodeProvider</code>) e adiada até a configuração de token na API REST autenticada do Pergamum (<code>/v1/acervo/consultaExemplar</code>). Hoje a ferramenta opera pelo <strong>número de acervo</strong> (índice offline de 208 mil livros + API pública do Pergamum sem CORS via backend).
+        </div>
+      </div>
+
+      <div id="acervo-output" aria-live="polite"></div>
+    </section>
+
+    <!-- ==================== ABA 3: COMPARADOR ==================== -->
+    <section id="panel-comparador" class="tab-panel" role="tabpanel" aria-labelledby="tab-comparador" hidden>
+      <div class="card">
+        <div class="card-head">
+          <div>
+            <h2>Comparador de dois números de chamada</h2>
+            <p class="muted">Compare qualquer par de etiquetas e veja exatamente o ponto onde se separam, a regra aplicada e a posição na escada de sinais da CDU.</p>
+          </div>
+        </div>
+
+        <form id="compare-form" class="compare-form">
+          <div class="compare-inputs">
+            <div class="input-group">
+              <label for="cmp-a" class="field-label">Etiqueta A</label>
+              <input id="cmp-a" type="text" class="text-input mono" value="37(81)" autocomplete="off">
+            </div>
+            <button type="button" class="btn btn-secondary swap-btn" id="btn-cmp-swap" title="Inverter A e B" aria-label="Inverter etiquetas A e B">⇄</button>
+            <div class="input-group">
+              <label for="cmp-b" class="field-label">Etiqueta B</label>
+              <input id="cmp-b" type="text" class="text-input mono" value="37-053.2" autocomplete="off">
+            </div>
+          </div>
+
+          <div class="preset-bar">
+            <span class="preset-label">Pares instrutivos:</span>
+            <button type="button" class="chip-btn" data-cmp-a="616.89" data-cmp-b="62">616.89 vs 62</button>
+            <button type="button" class="chip-btn" data-cmp-a="002+02" data-cmp-b="002">002+02 vs 002</button>
+            <button type="button" class="chip-btn" data-cmp-a="37(81)" data-cmp-b="37-053.2">37(81) vs 37-053.2</button>
+            <button type="button" class="chip-btn" data-cmp-a="869.0(81)-31" data-cmp-b="869.0-31">869.0(81)-31 vs 869.0-31</button>
+            <button type="button" class="chip-btn" data-cmp-a="82-93 A474" data-cmp-b="82-93 A48">A474 vs A48</button>
+            <button type="button" class="chip-btn" data-cmp-a="869.0(81)-31 R175v 84.ed." data-cmp-b="869.0(81)-31 R175v 106.ed.">84.ed. vs 106.ed.</button>
+            <button type="button" class="chip-btn" data-cmp-a="622.03" data-cmp-b="622'1">622.03 vs 622'1</button>
+            <button type="button" class="chip-btn" data-cmp-a="025.3 B582b" data-cmp-b="025.3 B582b /R">Acervo Geral vs /R</button>
+          </div>
+
+          <div class="action-row">
+            <button type="submit" class="btn btn-primary">Comparar e explicar</button>
+          </div>
+        </form>
+      </div>
+
+      <div id="compare-output" aria-live="polite"></div>
+
+      <!-- Escada completa de sinais (referência visual interativa) -->
+      <div class="card">
+        <div class="card-head">
+          <div>
+            <h3>Escada de arquivamento da CDU (do geral para o específico)</h3>
+            <p class="muted">Quando duas notações divergem em um sinal na mesma posição, vence o degrau mais baixo (mais à esquerda).</p>
+          </div>
+        </div>
+        <div id="ladder-visual" class="ladder-grid"></div>
+      </div>
+    </section>
+
+    <!-- ==================== ABA 4: APRENDER & PRATICAR ==================== -->
+    <section id="panel-ensino" class="tab-panel" role="tabpanel" aria-labelledby="tab-ensino" hidden>
+      <div class="ensino-switcher">
+        <div class="segmented" role="group" aria-label="Seção de ensino">
+          <button type="button" class="seg-btn active" data-ensino="licoes">Lições (7 módulos)</button>
+          <button type="button" class="seg-btn" data-ensino="exercicios">Exercícios práticos</button>
+          <button type="button" class="seg-btn" data-ensino="estatisticas">Meu desempenho</button>
+        </div>
+      </div>
+
+      <!-- Sub-painel: Lições -->
+      <div id="ensino-licoes" class="ensino-section active">
+        <div class="lessons-layout">
+          <aside class="lessons-sidebar" aria-label="Lista de lições">
+            <div id="lessons-nav"></div>
+          </aside>
+          <article class="card lesson-article" id="lesson-content"></article>
+        </div>
+      </div>
+
+      <!-- Sub-painel: Exercícios -->
+      <div id="ensino-exercicios" class="ensino-section" hidden>
+        <div class="card">
+          <div class="exercise-controls">
+            <div>
+              <span class="field-label">Modalidade:</span>
+              <div class="segmented" role="group" aria-label="Modalidade de exercício">
+                <button type="button" class="seg-btn active" data-ex-mode="which_first">Qual vem antes?</button>
+                <button type="button" class="seg-btn" data-ex-mode="sort_cart">Guardar um carrinho</button>
+                <button type="button" class="seg-btn" data-ex-mode="find_misplaced">Achar fora do lugar</button>
+              </div>
+            </div>
+            <div>
+              <span class="field-label">Nível:</span>
+              <div class="segmented" role="group" aria-label="Nível de dificuldade">
+                <button type="button" class="seg-btn active" data-ex-level="1">Nível 1 · Base</button>
+                <button type="button" class="seg-btn" data-ex-level="2">Nível 2 · Sinais</button>
+                <button type="button" class="seg-btn" data-ex-level="3">Nível 3 · Avançado</button>
+              </div>
+            </div>
+            <button type="button" class="btn btn-primary" id="btn-new-exercise">Novo desafio</button>
+          </div>
+        </div>
+
+        <div id="exercise-stage" class="card" aria-live="polite"></div>
+      </div>
+
+      <!-- Sub-painel: Estatísticas por regra -->
+      <div id="ensino-estatisticas" class="ensino-section" hidden>
+        <div class="card">
+          <div class="card-head">
+            <div>
+              <h2>Estatísticas de acertos por tipo de regra</h2>
+              <p class="muted">Acompanhe em quais regras da CDU você já domina e quais merecem mais prática (salvo localmente neste navegador).</p>
+            </div>
+            <button type="button" class="btn btn-ghost" id="btn-reset-stats">Zerar estatísticas</button>
+          </div>
+          <div id="stats-content"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== ABA 5: REFERÊNCIAS (ABNT) ==================== -->
+    <section id="panel-referencias" class="tab-panel" role="tabpanel" aria-labelledby="tab-referencias" hidden>
+      <div id="references-content"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-left">
+        <strong>Estante CDU</strong> · Biblioteca Universitária da UFSC (BU/UFSC)
+        <span class="footer-sep">·</span>
+        Identidade visual baseada no Manual de Identidade Visual BU/UFSC (2020)
+      </div>
+      <div class="footer-right">
+        Núcleo de ordenação puramente por regras (BSI PD 1000:2003 · Cutter/PHA) · Dados abertos BU/UFSC
+      </div>
+    </div>
+  </footer>
+
+  <script src="/static/js/api.js"></script>
+  <script src="/static/js/shelf-ui.js"></script>
+  <script src="/static/js/app.js"></script>
+</body>
+</html>
