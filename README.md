@@ -1,8 +1,10 @@
 # Estante CDU — Biblioteca Universitária da UFSC (BU/UFSC)
 
+> **Status: Em fase de testes.** Este repositório ainda está em validação e pode passar por ajustes de regras, interface e documentação conforme o uso prático em biblioteca.
+
 Ferramenta local (web + biblioteca Python pura) para **ordenar livros na estante pela Classificação Decimal Universal (CDU)** usando regras puras e **ensinar iniciantes** a ler etiquetas, organizar carrinhos e conferir prateleiras no contexto da **BU/UFSC (sistema Pergamum)**.
 
-- **100% independente de IA:** todo o motor de ordenação, explicação, conferência de estante e exercícios é código determinístico local (sem modelos de linguagem, sem chaves de API e sem custo).
+- **Desenvolvido com Google Antigravity (modelo Gemini 4):** o projeto foi criado com apoio do Google Antigravity, mas **em execução a ferramenta é 100% independente de IA** — todo o motor de ordenação, explicação, conferência de estante e exercícios é código determinístico local (sem modelos de linguagem, sem chaves de API e sem custo).
 - **Zero dependências obrigatórias:** roda usando **apenas a biblioteca padrão do Python 3** (Flask é totalmente opcional).
 - **Identidade visual oficial:** segue o [Manual de Identidade Visual da Biblioteca Universitária da UFSC (jul. 2020)](https://repositorio.ufsc.br/handle/123456789/217556) (cores `#007ac3` e `#ffd400`, tipografia institucional **Cabin** e símbolo gráfico oficial sobre fundo claro).
 
@@ -22,6 +24,7 @@ Ferramenta local (web + biblioteca Python pura) para **ordenar livros na estante
 11. [Estrutura do projeto](#estrutura-do-projeto)
 12. [Testes automatizados](#testes-automatizados)
 13. [Solução de problemas comuns](#solução-de-problemas-comuns)
+14. [Desenvolvimento, créditos e direitos autorais](#desenvolvimento-créditos-e-direitos-autorais)
 
 ---
 
@@ -289,6 +292,18 @@ python3 -m unittest tests.test_core_acceptance tests.test_parser_and_malformed t
 
 ---
 
-## Fontes e créditos
+## Desenvolvimento, créditos e direitos autorais
 
+### Status e desenvolvimento
+- **Fase de testes:** este repositório encontra-se em fase de testes e validação prática; sugestões, correções e relatos de casos reais de catalogação são bem-vindos.
+- **Ferramenta de criação:** este projeto foi desenvolvido com **Google Antigravity** utilizando o modelo **Gemini 4**. Apesar de construído com auxílio de IA, **a aplicação não usa nem depende de IA para funcionar** — toda a lógica executa localmente de forma determinística.
+
+### Fontes normativas e institucionais
 Todas as referências normativas e bibliográficas em formato ABNT (BSI PD 1000:2003, USP, Cutter, Cutter-Sanborn, Tabela PHA/Prado, UFC, Santos/UFES, NPS *Conserve O Gram* 19/18, AMNH, The Met, Dados Abertos BU/UFSC, API Pergamum e Manual de Identidade Visual BU/UFSC 2020), bem como a lista separada das convenções próprias da ferramenta sem fonte publicada, estão documentadas dentro da própria aplicação na aba **Referências (ABNT)**.
+
+### Direitos autorais e uso permitido
+Você pode **copiar, usar, adaptar e redistribuir** livremente este projeto (código-fonte e materiais didáticos), **desde que dê o devido crédito**:
+1. **Ao repositório original:** `Estante CDU` — https://github.com/andfsilva/estante-cdu (Anderson Florentino da Silva);
+2. **À Biblioteca Universitária da Universidade Federal de Santa Catarina (BU/UFSC):** pelos dados abertos de catalogação (DECTI/BU/UFSC), pelo contexto do acervo no sistema Pergamum e pelas diretrizes do Manual de Identidade Visual da BU/UFSC (jul. 2020).
+
+> **Observação sobre a marca da BU/UFSC:** o símbolo gráfico e a marca institucional da Biblioteca Universitária pertencem à **UFSC / BU/UFSC** e devem respeitar as regras de aplicação e usos corretos previstas no [Manual de Identidade Visual da BU/UFSC](https://repositorio.ufsc.br/handle/123456789/217556). Caso adapte esta ferramenta para outra instituição, substitua o símbolo e a assinatura institucional pelos da sua biblioteca, mantendo os créditos ao repositório original e à BU/UFSC.
